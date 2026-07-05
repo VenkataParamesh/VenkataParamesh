@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paramesh Garimella — Senior Software Engineer, Salesforce</title>
+<meta name="description" content="Paramesh Garimella — Senior Software Engineer specializing in Salesforce Apex, LWC, integrations and Agentforce AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e14;
+    --bg-raised: #10151d;
+    --bg-card: #131922;
+    --line: #212a37;
+    --text: #e7edf5;
+    --text-dim: #8b98ab;
+    --text-faint: #57647a;
+    --teal: #2dd4bf;
+    --teal-dim: #1a3f3a;
+    --amber: #f0a93f;
+    --git-add: #3fb950;
+    --git-rm: #f85149;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --maxw: 1040px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--teal); color:#041512; }
+
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- background texture: faint grid, like an org's setup canvas ---------- */
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(rgba(45,212,191,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,212,191,0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(10px);
+    background:rgba(10,14,20,0.75);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:var(--mono); font-weight:700; font-size:15px; color:var(--text);
+    letter-spacing:0.02em;
+  }
+  .nav-logo span{ color:var(--teal); }
+  .nav-links{ display:flex; gap:28px; list-style:none; }
+  .nav-links a{
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+    text-decoration:none; transition:color 0.15s ease;
+  }
+  .nav-links a:hover{ color:var(--teal); }
+  .nav-toggle{ display:none; }
+  @media (max-width: 720px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- hero: terminal ---------- */
+  .hero{
+    padding:88px 0 64px;
+  }
+  .terminal{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 30px 80px -30px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:var(--bg-card);
+    border-bottom:1px solid var(--line);
+  }
+  .dot{ width:11px; height:11px; border-radius:50%; }
+  .dot.r{ background:#f85149; }
+  .dot.y{ background:#f0a93f; }
+  .dot.g{ background:#3fb950; }
+  .terminal-title{
+    margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-faint);
+  }
+  .terminal-body{
+    padding:28px 24px 30px;
+    font-family:var(--mono);
+  }
+  .prompt-line{ color:var(--text-dim); font-size:14px; margin-bottom:6px; }
+  .prompt-line .p1{ color:var(--teal); }
+  .prompt-line .p2{ color:var(--amber); }
+  .type-out{
+    font-size:clamp(28px, 5vw, 44px);
+    font-weight:800;
+    letter-spacing:-0.02em;
+    line-height:1.15;
+    margin:14px 0 6px;
+    color:var(--text);
+    border-right:2px solid var(--teal);
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation: typing 1.6s steps(19, end) forwards, blink 0.8s step-end infinite;
+    animation-delay: 0.2s, 0.2s;
+  }
+  @keyframes typing{ to{ width: 18.2ch; } }
+  @keyframes blink{ 50%{ border-color:transparent; } }
+  @media (prefers-reduced-motion: reduce){
+    .type-out{ width:auto; border-right:none; animation:none; }
+  }
+  .role-line{
+    font-family:var(--sans); font-size:18px; color:var(--text-dim);
+    margin-top:10px; max-width:560px;
+  }
+  .role-line strong{ color:var(--text); font-weight:600; }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:18px;
+    margin-top:22px; font-family:var(--mono); font-size:13px; color:var(--text-faint);
+  }
+  .hero-meta a{ text-decoration:none; color:var(--text-faint); transition:color .15s; }
+  .hero-meta a:hover{ color:var(--teal); }
+  .hero-cta{ display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13px; font-weight:600;
+    padding:11px 20px; border-radius:6px; text-decoration:none;
+    border:1px solid var(--line); transition:all 0.15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background:var(--teal); color:#04211d; border-color:var(--teal); }
+  .btn-primary:hover{ background:#25bfab; }
+  .btn-ghost{ color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* ---------- section shell ---------- */
+  section{ padding:76px 0; border-top:1px solid var(--line); }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--teal);
+    text-transform:uppercase; letter-spacing:0.12em; margin-bottom:10px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:'//'; color:var(--text-faint); }
+  h2.sec-title{
+    font-size:clamp(24px,3.4vw,32px); font-weight:800; letter-spacing:-0.01em;
+    margin-bottom:8px;
+  }
+  .sec-sub{ color:var(--text-dim); max-width:600px; margin-bottom:40px; font-size:15px; }
+
+  /* ---------- governor limit gauges (signature element) ---------- */
+  .gauge-panel{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:26px 24px;
+  }
+  .gauge-panel-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    margin-bottom:20px; padding-bottom:14px; border-bottom:1px dashed var(--line);
+  }
+  .gauge-panel-head b{ color:var(--text-dim); font-weight:600; }
+  .gauge-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:24px 32px;
+  }
+  @media (max-width:640px){ .gauge-grid{ grid-template-columns:1fr; } }
+  .gauge{ }
+  .gauge-label{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:var(--mono); font-size:12.5px; color:var(--text-dim); margin-bottom:8px;
+  }
+  .gauge-label b{ color:var(--text); font-size:14px; font-weight:700; }
+  .gauge-track{
+    height:8px; background:#1a212c; border-radius:4px; overflow:hidden;
+    position:relative;
+  }
+  .gauge-fill{
+    height:100%; border-radius:4px;
+    background:linear-gradient(90deg, var(--teal), #4de8d3);
+    width:0%;
+    transition:width 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .gauge-fill.amber{ background:linear-gradient(90deg,var(--amber),#f7c169); }
+  .gauge-cap{ font-family:var(--mono); font-size:11px; color:var(--text-faint); margin-top:6px; }
+
+  /* ---------- skills: sandboxes ---------- */
+  .sandbox-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px;
+  }
+  .sandbox{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:10px;
+    padding:20px 20px 18px; transition:border-color .15s ease, transform .15s ease;
+  }
+  .sandbox:hover{ border-color:var(--teal); transform:translateY(-2px); }
+  .sandbox-head{
+    display:flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .sandbox-dot{ width:8px; height:8px; border-radius:50%; background:var(--teal); flex-shrink:0; }
+  .sandbox-name{ font-family:var(--mono); font-size:13px; font-weight:700; color:var(--text); }
+  .sandbox ul{ list-style:none; }
+  .sandbox li{
+    font-size:13.5px; color:var(--text-dim); padding:4px 0 4px 0;
+    border-bottom:1px solid rgba(255,255,255,0.03);
+  }
+  .sandbox li:last-child{ border-bottom:none; }
+
+  /* ---------- experience: commit log ---------- */
+  .commit-block{ margin-bottom:44px; }
+  .commit-block:last-child{ margin-bottom:0; }
+  .commit-role{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:10px;
+    margin-bottom:18px;
+  }
+  .commit-role h3{ font-size:19px; font-weight:700; }
+  .commit-role .co{ color:var(--teal); font-weight:700; }
+  .commit-role .dates{
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    margin-left:auto;
+    background:var(--bg-card); border:1px solid var(--line); padding:3px 10px; border-radius:20px;
+  }
+  .commit{
+    display:grid; grid-template-columns:86px 1fr; gap:16px;
+    padding:14px 0; border-top:1px solid var(--line);
+  }
+  .commit:first-of-type{ border-top:none; }
+  .commit-hash{
+    font-family:var(--mono); font-size:12.5px; color:var(--amber); padding-top:2px;
+  }
+  .commit-msg{ font-size:14.5px; color:var(--text); margin-bottom:6px; }
+  .commit-diff{
+    font-family:var(--mono); font-size:12px; display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .diff-add{ color:var(--git-add); }
+  .diff-rm{ color:var(--git-rm); }
+
+  /* ---------- projects ---------- */
+  .proj-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px;
+  }
+  .proj-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:10px;
+    padding:24px; display:flex; flex-direction:column; gap:12px;
+    transition:border-color .15s ease;
+  }
+  .proj-card:hover{ border-color:var(--teal); }
+  .proj-tag{
+    font-family:var(--mono); font-size:11px; color:var(--teal);
+    text-transform:uppercase; letter-spacing:.08em;
+  }
+  .proj-card h3{ font-size:16.5px; font-weight:700; }
+  .proj-card p{ font-size:13.5px; color:var(--text-dim); flex-grow:1; }
+  .proj-stat{
+    font-family:var(--mono); font-size:12px; color:var(--amber);
+    border-top:1px dashed var(--line); padding-top:10px; margin-top:auto;
+  }
+
+  /* ---------- badges ---------- */
+  .badge-shelf{ display:flex; flex-wrap:wrap; gap:12px; }
+  .badge{
+    display:flex; align-items:center; gap:10px;
+    background:var(--bg-card); border:1px solid var(--line); border-radius:30px;
+    padding:10px 18px 10px 14px;
+  }
+  .badge-icon{
+    width:26px; height:26px; border-radius:50%;
+    background:conic-gradient(var(--amber), var(--teal), var(--amber));
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; flex-shrink:0;
+  }
+  .badge span{ font-family:var(--mono); font-size:12.5px; color:var(--text); }
+
+  /* ---------- education ---------- */
+  .edu-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:10px;
+    padding:26px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .edu-card h3{ font-size:17px; margin-bottom:4px; }
+  .edu-card p{ font-size:13.5px; color:var(--text-dim); }
+  .edu-stat{ font-family:var(--mono); text-align:right; }
+  .edu-stat b{ font-size:22px; color:var(--teal); display:block; }
+  .edu-stat small{ color:var(--text-faint); font-size:11px; }
+
+  /* ---------- footer / contact ---------- */
+  footer{
+    padding:64px 0 48px; text-align:center;
+  }
+  footer h2{ font-size:clamp(24px,4vw,34px); font-weight:800; margin-bottom:14px; }
+  footer p{ color:var(--text-dim); margin-bottom:28px; }
+  .contact-row{
+    display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:40px;
+  }
+  .foot-note{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">paramesh<span>.dev</span></div>
+    <ul class="nav-links">
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="wrap">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="terminal-title">~/production-org — bash</span>
+        </div>
+        <div class="terminal-body">
+          <div class="prompt-line"><span class="p1">paramesh@sme-platform</span><span class="p2">:~$</span> whoami</div>
+          <div class="type-out">Paramesh Garimella</div>
+          <p class="role-line">
+            <strong>Senior Software Engineer</strong> building the Salesforce layer behind loan origination
+            at Bajaj Finserv — Apex, LWC, integrations, and Agentforce AI, shipped with 85%+ test coverage
+            and 99.9% uptime.
+          </p>
+          <div class="hero-meta">
+            <span>📍 Bengaluru, India</span>
+            <span>⏱ 3.5+ YOE</span>
+            <a href="mailto:paramesh.garimella123@gmail.com">✉ paramesh.garimella123@gmail.com</a>
+            <a href="tel:+919491433363">☎ +91-9491433363</a>
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#experience">$ view --experience</a>
+            <a class="btn btn-ghost" href="#contact">$ git clone --contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT GAUGES -->
+  <section id="impact">
+    <div class="wrap">
+      <div class="eyebrow">Setup → Governor Limits</div>
+      <h2 class="sec-title reveal">Career metrics, read like a Salesforce usage panel</h2>
+      <p class="sec-sub reveal">The numbers Salesforce Setup would show you, if it tracked impact instead of API calls.</p>
+
+      <div class="gauge-panel reveal">
+        <div class="gauge-panel-head">
+          <span><b>ORG:</b> SME &amp; B2C Lending Platform</span>
+          <span>REFRESHED JUL 2026</span>
+        </div>
+        <div class="gauge-grid">
+          <div class="gauge">
+            <div class="gauge-label"><span>Platform Uptime</span><b>99.9%</b></div>
+            <div class="gauge-track"><div class="gauge-fill" data-fill="99"></div></div>
+            <div class="gauge-cap">sustained across 8+ shipped releases</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-label"><span>Credit TAT Reduction</span><b>80%</b></div>
+            <div class="gauge-track"><div class="gauge-fill amber" data-fill="80"></div></div>
+            <div class="gauge-cap">GenAI-OCR automation for Aadhaar &amp; property docs</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-label"><span>Test Coverage Held</span><b>85%+</b></div>
+            <div class="gauge-track"><div class="gauge-fill" data-fill="85"></div></div>
+            <div class="gauge-cap">across CI/CD via Git, GitHub &amp; Azure DevOps</div>
+          </div>
+          <div class="gauge">
+            <div class="gauge-label"><span>Operational Complexity Cut</span><b>40%</b></div>
+            <div class="gauge-track"><div class="gauge-fill amber" data-fill="40"></div></div>
+            <div class="gauge-cap">3-product migration off legacy HTS/STS orgs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS AS SANDBOXES -->
+  <section id="stack">
+    <div class="wrap">
+      <div class="eyebrow">Available Sandboxes</div>
+      <h2 class="sec-title reveal">Technical stack</h2>
+      <p class="sec-sub reveal">Everything below has shipped to a production org, not just a scratch environment.</p>
+
+      <div class="sandbox-grid">
+        <div class="sandbox reveal">
+          <div class="sandbox-head"><span class="sandbox-dot"></span><span class="sandbox-name">ADMIN / CLOUD</span></div>
+          <ul>
+            <li>Sales Cloud &amp; Service Cloud</li>
+            <li>Flows, Process Builder</li>
+            <li>Security Model, FLS, Sharing Rules</li>
+            <li>Permission Sets, Role Hierarchies</li>
+            <li>Custom Metadata Types &amp; Settings</li>
+            <li>Reports, Dashboards, Einstein Analytics</li>
+          </ul>
+        </div>
+        <div class="sandbox reveal">
+          <div class="sandbox-head"><span class="sandbox-dot"></span><span class="sandbox-name">DEVELOPMENT</span></div>
+          <ul>
+            <li>Apex — Classes, Triggers</li>
+            <li>Async Apex — Batch, Queueable, Schedulable</li>
+            <li>Lightning Web Components (LWC), Aura</li>
+            <li>Visualforce, SOQL, SOSL</li>
+            <li>JavaScript, Java</li>
+            <li>Unit Testing — coverage &gt; 80%</li>
+          </ul>
+        </div>
+        <div class="sandbox reveal">
+          <div class="sandbox-head"><span class="sandbox-dot"></span><span class="sandbox-name">INTEGRATION</span></div>
+          <ul>
+            <li>REST / SOAP Web Services</li>
+            <li>Platform Events, Middleware</li>
+            <li>OAuth, JWT, Named Credentials</li>
+            <li>AI Integration &amp; Agentforce</li>
+            <li>Bulk API, ETL</li>
+          </ul>
+        </div>
+        <div class="sandbox reveal">
+          <div class="sandbox-head"><span class="sandbox-dot"></span><span class="sandbox-name">TOOLS &amp; DELIVERY</span></div>
+          <ul>
+            <li>Git, GitHub, Azure DevOps, CI/CD</li>
+            <li>VS Code, Salesforce CLI, Salesforce DX</li>
+            <li>Workbench, Data Loader, Postman</li>
+            <li>Sandboxes, Release / Change Management</li>
+            <li>Agile SDLC, Large Data Volume handling</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE AS COMMIT LOG -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow">git log --stat</div>
+      <h2 class="sec-title reveal">Experience</h2>
+      <p class="sec-sub reveal">Two roles, one company, read as a changelog — each entry is a shipped, measurable outcome.</p>
+
+      <div class="commit-block reveal">
+        <div class="commit-role">
+          <h3>Senior Software Engineer <span class="co">@ Bajaj Finserv</span></h3>
+          <span class="dates">JAN 2025 — PRESENT</span>
+        </div>
+
+        <div class="commit">
+          <div class="commit-hash">8f3a1e2</div>
+          <div>
+            <div class="commit-msg">Streamline CI/CD workflows across SME &amp; B2C platforms via Git/GitHub and Azure DevOps</div>
+            <div class="commit-diff">
+              <span class="diff-add">+ 85% test coverage</span>
+              <span class="diff-add">+ 99.9% uptime</span>
+              <span class="diff-rm">− 15 min deploy time / release</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="commit">
+          <div class="commit-hash">4c9d0b7</div>
+          <div>
+            <div class="commit-msg">Deliver 8+ end-to-end projects (requirements → Apex/LWC → SDLC); author 40+ technical specs and user guides</div>
+            <div class="commit-diff">
+              <span class="diff-add">+ 95% uptime</span>
+              <span class="diff-rm">− 25% support queries</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="commit">
+          <div class="commit-hash">b2e7f41</div>
+          <div>
+            <div class="commit-msg">Engineer GenAI-enhanced OCR integration to auto-extract &amp; validate Aadhaar cards and property documents</div>
+            <div class="commit-diff">
+              <span class="diff-add">+ 80% faster credit processing TAT</span>
+              <span class="diff-rm">− manual data entry</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="commit">
+          <div class="commit-hash">d190ac5</div>
+          <div>
+            <div class="commit-msg">Migrate 3 loan products (Stocks, Mutual Funds, Insurance) off legacy HTS &amp; STS orgs onto a unified SME platform — 50+ fields remapped, 30+ workflows reconfigured, 15+ integrations moved</div>
+            <div class="commit-diff">
+              <span class="diff-rm">− 40% operational complexity</span>
+              <span class="diff-add">+ 25% processing speed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="commit">
+          <div class="commit-hash">a71c9e4</div>
+          <div>
+            <div class="commit-msg">Build Agentforce-powered bank verification with external REST APIs and AI-driven summarization</div>
+            <div class="commit-diff">
+              <span class="diff-add">+ 70% manual analysis automated</span>
+              <span class="diff-rm">− 20% loan eligibility TAT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="commit-block reveal">
+        <div class="commit-role">
+          <h3>Software Engineer <span class="co">@ Bajaj Finserv</span></h3>
+          <span class="dates">JAN 2023 — DEC 2024</span>
+        </div>
+
+        <div class="commit">
+          <div class="commit-hash">71fa9c3</div>
+          <div>
+            <div class="commit-msg">Optimize Apex class storage and rework redundant test classes</div>
+            <div class="commit-diff">
+              <span class="diff-rm">− Apex storage 99.5% → 95%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="commit">
+          <div class="commit-hash">3d81fbc</div>
+          <div>
+            <div class="commit-msg">Rewrite SOQL queries for faster execution across the platform</div>
+            <div class="commit-diff">
+              <span class="diff-rm">− query time 15s → 3s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="commit">
+          <div class="commit-hash">e5b3d20</div>
+          <div>
+            <div class="commit-msg">Design a PII data-masking framework gated by profiles and permission sets</div>
+            <div class="commit-diff">
+              <span class="diff-add">+ full regulatory compliance, all environments</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="commit">
+          <div class="commit-hash">0a4f882</div>
+          <div>
+            <div class="commit-msg">Migrate two loan disbursement REST APIs from FinnOne to Pennant</div>
+            <div class="commit-diff">
+              <span class="diff-add">+ zero downtime</span>
+              <span class="diff-add">+ full data integrity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Deployed Packages</div>
+      <h2 class="sec-title reveal">Featured projects</h2>
+      <p class="sec-sub reveal">Selected builds spanning GenAI automation, integration frameworks, and QA tooling.</p>
+
+      <div class="proj-grid">
+        <div class="proj-card reveal">
+          <span class="proj-tag">GenAI · In Progress</span>
+          <h3>KB Orchestrator &amp; KB Deep-Dive</h3>
+          <p>Two GenAI agents that document business logic across 57+ Salesforce modules (KYC, Eligibility, PAN, GRAB Loan, Loan Origination), 169 activities, and 129 triggers — then let developers upload notes and get AI-suggested code changes.</p>
+          <div class="proj-stat">91% documentation coverage across the SME repo</div>
+        </div>
+
+        <div class="proj-card reveal">
+          <span class="proj-tag">GenAI · Document Intelligence</span>
+          <h3>OCR-Driven Loan Document Processing</h3>
+          <p>A GenAI + third-party OCR pipeline that extracts Aadhaar, PAN and property document data straight into a dedicated object, feeding downstream loan workflows.</p>
+          <div class="proj-stat">1 hour → under 1 min per case · ~₹75+ Cr op-cost saved</div>
+        </div>
+
+        <div class="proj-card reveal">
+          <span class="proj-tag">Integration Framework</span>
+          <h3>Banking POD AA — One BRE Integration</h3>
+          <p>API-driven bank-transaction filtering for Credit users, plus a scalable Apex + REST framework that keeps bank records accurate against external system triggers.</p>
+          <div class="proj-stat">50% lower TAT · ₹324+ Cr in loans influenced (as of Feb '26)</div>
+        </div>
+
+        <div class="proj-card reveal">
+          <span class="proj-tag">Quality Engineering</span>
+          <h3>Sanity Testing Framework</h3>
+          <p>Automated validation covering CIBIL, PAN, Customer Dedupe, EPFO, GST and Eligibility APIs to accelerate QA cycles on core financial integrations.</p>
+          <div class="proj-stat">80% of critical APIs covered · 100% uptime maintained</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="wrap">
+      <div class="eyebrow">Trailhead Ranger</div>
+      <h2 class="sec-title reveal">Certifications &amp; awards</h2>
+      <div class="badge-shelf reveal" style="margin-bottom:36px;">
+        <div class="badge"><span class="badge-icon">✦</span><span>Platform Developer I</span></div>
+        <div class="badge"><span class="badge-icon">✦</span><span>Platform Developer II</span></div>
+        <div class="badge"><span class="badge-icon">✦</span><span>Agentforce Specialist</span></div>
+        <div class="badge"><span class="badge-icon">✦</span><span>Salesforce AI Associate</span></div>
+        <div class="badge"><span class="badge-icon">★</span><span>Hero's &amp; Kudo's Award — ZBB, OCR, Airtel Integration</span></div>
+      </div>
+
+      <div class="edu-card reveal">
+        <div>
+          <h3>B.Tech, Computer Science</h3>
+          <p>Vellore Institute of Technology, Amaravati — Jul 2019 to Jun 2023</p>
+          <p>2nd Rank in Specialization</p>
+        </div>
+        <div class="edu-stat">
+          <b>9.18</b><small>CGPA</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Let's ship something.</h2>
+      <p>Open to Senior Salesforce Engineer / Architect roles and interesting Agentforce builds.</p>
+      <div class="contact-row">
+        <a class="btn btn-primary" href="mailto:paramesh.garimella123@gmail.com">✉ Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/paramesh-garimella" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/VenkataParamesh" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="tel:+919491433363">☎ +91-9491433363</a>
+      </div>
+      <div class="foot-note">© 2026 Paramesh Garimella — built with Apex-grade attention to detail.</div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Animate governor-limit gauges when scrolled into view
+  const gauges = document.querySelectorAll('.gauge-fill');
+  const reveals = document.querySelectorAll('.reveal');
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        if(entry.target.classList.contains('gauge-panel')){
+          gauges.forEach(g=>{
+            g.style.width = g.dataset.fill + '%';
+          });
+        }
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el=>io.observe(el));
+
+  // fallback: if gauge panel isn't wrapped as .reveal target directly, ensure fill triggers too
+  const gaugePanel = document.querySelector('.gauge-panel');
+  if(gaugePanel){ io.observe(gaugePanel); }
+</script>
+
+</body>
+</html>
